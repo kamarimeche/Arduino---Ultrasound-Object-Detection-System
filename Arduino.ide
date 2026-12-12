@@ -1,0 +1,32 @@
+#define ECHO_PIN 13 // echo is pin 13
+#define TRIG_PIN 12 // trig is pin 12
+#define LED_PIN 3 // led is pin 3
+
+int duration=0;
+int distance=0;
+
+void setup() {
+  pinMode(trig,OUTPUT); // trig is output
+  pinMode(echo,INPUT); // echo is output
+  pinMode(LED,OUTPUT); // led is input
+  Serial.begin(9600);
+
+  }
+
+void loop() {
+
+digitalWrite(trig,HIGH);
+delay(1000);
+digitalWrite(trig,LOW);
+digitalWrite(LED,LOW);
+
+duration=pulseIn(echo,HIGH);
+distance= (duration/2)/28.5;
+
+if (distance>=10 && distance <=20){ // if an object is detected within this range, then the LED lights up
+  digitalWrite(LED,HIGH);
+
+}
+
+Serial.println(distance);
+}
